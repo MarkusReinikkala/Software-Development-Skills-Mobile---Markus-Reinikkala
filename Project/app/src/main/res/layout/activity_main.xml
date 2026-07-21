@@ -21,8 +21,10 @@
         android:id="@+id/imageView2"
         android:layout_width="294dp"
         android:layout_height="365dp"
-        app:srcCompat="@drawable/pink"
-        tools:layout_editor_absoluteX="32dp"
-        tools:layout_editor_absoluteY="237dp" />
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/imageView"
+        app:layout_constraintTop_toTopOf="@+id/imageView"
+        app:srcCompat="@drawable/orange" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
