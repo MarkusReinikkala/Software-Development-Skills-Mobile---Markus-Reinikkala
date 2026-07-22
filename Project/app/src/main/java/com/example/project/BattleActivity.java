@@ -297,7 +297,7 @@ public class BattleActivity extends AppCompatActivity {
     }
 
     public Item getRandomItem() {
-        int roll = random.nextInt(8);
+        int roll = random.nextInt(9);
         switch (roll) {
             case 0:
                 return new Armor();
