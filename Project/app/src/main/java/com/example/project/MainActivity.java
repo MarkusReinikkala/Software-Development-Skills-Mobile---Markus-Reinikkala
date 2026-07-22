@@ -25,11 +25,11 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        RotatingImage rotatingImage = findViewById(R.id.bg);
-        ArrayList<Integer> imageList = new ArrayList<>();
-        imageList.add(R.drawable.dungeon);
-        imageList.add(R.drawable.dungeon);
-        rotatingImage.start(imageList);
+        RotatingImage bg = findViewById(R.id.bg);
+        ArrayList<Integer> list = new ArrayList<>();
+        list.add(R.drawable.dungeon);
+        list.add(R.drawable.dungeon);
+        bg.start(list);
 
         Button play = findViewById(R.id.play);
         play.setOnClickListener(v -> {
@@ -39,10 +39,10 @@ public class MainActivity extends AppCompatActivity {
 
 
         //rotatingImage = findViewById(R.id.title);
-        //ArrayList<Integer> imageList2 = new ArrayList<>();
-        //imageList2.add(R.drawable.green);
-        //imageList2.add(R.drawable.green2);
-        //rotatingImage.start(imageList2);
+        //ArrayList<Integer> list2 = new ArrayList<>();
+        //list2.add(R.drawable.green);
+        //list2.add(R.drawable.green2);
+        //rotatingImage.start(list2);
 
         }
 }
