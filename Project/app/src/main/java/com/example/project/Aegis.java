@@ -2,7 +2,7 @@ package com.example.project;
 
 public class Aegis extends Item {
     public Aegis() {
-        super("Aegis", "Action: Spend full mana to block the next attack.", R.drawable.pink);
+        super("Aegis", "Action: Spend full mana to block the next TWO attacks.", R.drawable.pink);
     }
     @Override
     public void onPickUp(BattleActivity activity) {
@@ -10,8 +10,11 @@ public class Aegis extends Item {
     }
     @Override
     public boolean onActivate(BattleActivity activity) {
-        activity.setBlock(true);
-        activity.setMana(0);
-        return true;
+        if (activity.getMana() >= activity.getMaxMana()) {
+            activity.setBlock(2);
+            activity.setMana(0);
+            return true;
+        }
+        return false;
     }
 }

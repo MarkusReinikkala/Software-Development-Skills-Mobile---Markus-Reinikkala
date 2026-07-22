@@ -1,7 +1,12 @@
 package com.example.project;
 
+import android.media.MediaPlayer;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
+import android.view.animation.Animation;
+import android.view.animation.TranslateAnimation;
 import android.widget.GridLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -29,35 +34,38 @@ public class BattleActivity extends AppCompatActivity {
     private final ArrayList<Item> inventory = new ArrayList<>();
     private GridLayout itemsContainer;
     private RecyclerView lootList;
+    private final Handler battleHandler = new Handler(Looper.getMainLooper());
+
+    private boolean isAnimating = false;
 
     private final int[][] enemies = {
-    {R.drawable.orange, R.drawable.orange2},
-    {R.drawable.green,  R.drawable.green2},
-    {R.drawable.white, R.drawable.white2},
-    {R.drawable.pink,  R.drawable.pink2},
-    {R.drawable.black, R.drawable.black2}
+            {R.drawable.orange, R.drawable.orange2},
+            {R.drawable.green,  R.drawable.green2},
+            {R.drawable.white, R.drawable.white2},
+            {R.drawable.pink,  R.drawable.pink2},
+            {R.drawable.black, R.drawable.black2}
     };
     private final String[] enemyNames = {
-    "Skeleton",
-    "Flytrap",
-    "Vampire",
-    "Ghoul",
-    "Wraith"
+            "Skeleton",
+            "Flytrap",
+            "Vampire",
+            "Ghoul",
+            "Wraith"
     };
     private int level = 0;
     private float maxLife = 8F;
     private float life = 8F;
-    private int maxMana = 4;
+    private final int maxMana = 4;
     private int mana = 4;
-    private float lifeRegen = 1F;
-    private int manaRegen = 0;
     private float meleeDamage = 2F;
     private float magicDamage = 1F;
     private float enemyLife;
     private float maxEnemyLife;
     private float enemyDamage;
-    private float enemyLifeRegen;
-    private boolean block;
+    private float enemyBurn = 0F;
+    private int block = 0;
+    private int manaRegen = 0;
+    private float lifeRegen = 2F;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -101,10 +109,10 @@ public class BattleActivity extends AppCompatActivity {
     }
 
     void generateEnemy() {
+        enemyBurn = 0F;
         float scale = (float) Math.pow(1.25F, level);
         enemyLife = (random.nextFloat() * 2F + 2F) * scale;
         maxEnemyLife = enemyLife;
-        enemyLifeRegen = (random.nextFloat() * 0.25F + 0.25F) * scale;
         enemyDamage = (random.nextFloat() * 0.5F + 0.5F) * scale;
         int index = random.nextInt(enemies.length);
         int[] imgs = enemies[index];
@@ -138,12 +146,16 @@ public class BattleActivity extends AppCompatActivity {
             ItemView itemView = new ItemView(this);
             itemView.setItem(item);
             itemView.setOnClickListener(v -> {
-                if (lootList.getVisibility() == View.VISIBLE) {
+                if (lootList.getVisibility() == View.VISIBLE || isAnimating) {
                     return;
                 }
+
+                isAnimating = true;
                 boolean success = item.onActivate(BattleActivity.this);
                 if (success) {
-                    Turn();
+                    battleHandler.postDelayed(this::Turn, 1024);
+                } else {
+                    isAnimating = false;
                 }
             });
             GridLayout.LayoutParams params = new GridLayout.LayoutParams();
@@ -156,10 +168,12 @@ public class BattleActivity extends AppCompatActivity {
 
     public void Turn() {
         if (enemyLife <= 0) {
+            isAnimating = false;
             showLootSelection();
             return;
         }
-        if (!block) {
+        if (block == 0) {
+            playEnemyAttackAnimation(false);
             this.life -= this.enemyDamage;
             updatePlayerHealth();
             if (this.life <= 0) {
@@ -167,20 +181,56 @@ public class BattleActivity extends AppCompatActivity {
                 return;
             }
         }
-        block = false;
-
-        this.life = Math.min(maxLife, this.life + this.lifeRegen);
-        this.mana = Math.min(maxMana, this.mana + this.manaRegen);
-        this.enemyLife = Math.min(maxEnemyLife, this.enemyLife + this.enemyLifeRegen);
-
-        updateEnemyHealthUI();
-        updatePlayerHealth();
-        updatePlayerMana();
-
-        if (enemyLife <= 0) {
-            showLootSelection();
-            return;
+        else {
+            playEnemyAttackAnimation(true);
+            block -= 1;
         }
+        battleHandler.postDelayed(() -> {
+            this.enemyLife = Math.min(maxEnemyLife, this.enemyLife - this.enemyBurn);
+            updateEnemyHealthUI();
+
+            isAnimating = false;
+
+            if (enemyLife <= 0) {
+                showLootSelection();
+            }
+        }, 512);
+    }
+
+    public void playHitEffect() {
+        battleHandler.postDelayed(() -> {
+            MediaPlayer mediaPlayer = MediaPlayer.create(BattleActivity.this, R.raw.punch);
+            mediaPlayer.start();
+            mediaPlayer.setOnCompletionListener(MediaPlayer::release);
+            TranslateAnimation shake = new TranslateAnimation(0, 64, 0, 0);
+            shake.setDuration(32);
+            shake.setRepeatCount(8);
+            shake.setRepeatMode(Animation.REVERSE);
+            enemyImage.startAnimation(shake);
+            hitEffect.setVisibility(View.VISIBLE);
+            hitEffect.startAnimation(shake);
+            hitEffect.animate().withEndAction(() -> hitEffect.setVisibility(View.INVISIBLE)).start();
+        }, 256);
+    }
+
+    private void playEnemyAttackAnimation(boolean blocked) {
+        TranslateAnimation lunge = new TranslateAnimation(0, 0, 0, 128);
+        lunge.setDuration(256);
+        lunge.setRepeatMode(Animation.REVERSE);
+        lunge.setRepeatCount(1);
+        enemyImage.startAnimation(lunge);
+
+        battleHandler.postDelayed(() -> {
+            MediaPlayer mediaPlayer;
+            if (blocked) {
+                mediaPlayer = MediaPlayer.create(this, R.raw.block);
+            }
+            else {
+                mediaPlayer = MediaPlayer.create(this, R.raw.punch);
+            }
+            mediaPlayer.start();
+            mediaPlayer.setOnCompletionListener(MediaPlayer::release);
+        }, 256);
     }
 
     private boolean hasItem(Class<?> itemClass) {
@@ -227,6 +277,13 @@ public class BattleActivity extends AppCompatActivity {
         setGameElementsVisibility(View.VISIBLE);
         level++;
         generateEnemy();
+        isAnimating = false;
+
+        this.life = Math.min(this.maxLife, this.life + this.lifeRegen);
+        this.mana = Math.min(this.maxMana, this.mana + this.manaRegen);
+
+        updatePlayerHealth();
+        updatePlayerMana();
     }
 
     private void setGameElementsVisibility(int visibility) {
@@ -240,7 +297,7 @@ public class BattleActivity extends AppCompatActivity {
     }
 
     public Item getRandomItem() {
-        int roll = random.nextInt(9);
+        int roll = random.nextInt(8);
         switch (roll) {
             case 0:
                 return new Armor();
@@ -251,13 +308,13 @@ public class BattleActivity extends AppCompatActivity {
             case 3:
                 return new ManaFlask();
             case 4:
-                return new ManaRegeneration();
-            case 5:
                 return new Melee();
+            case 5:
+                return new Aegis();
             case 6:
                 return new Regeneration();
             case 7:
-                return new Aegis();
+                return new ManaRegeneration();
             default:
                 return new Wand();
         }
@@ -310,23 +367,23 @@ public class BattleActivity extends AppCompatActivity {
         this.magicDamage = magicDamage;
     }
 
-    public float getEnemyLifeRegen() {
-        return enemyLifeRegen;
+    public float getEnemyBurn() {
+        return enemyBurn;
     }
 
-    public void setEnemyLifeRegen(float enemyLifeRegen) {
-        this.enemyLifeRegen = enemyLifeRegen;
+    public void setEnemyBurn(float enemyBurn) {
+        this.enemyBurn = enemyBurn;
     }
 
     public float getLifeRegen() {
-        return lifeRegen;
+        return this.lifeRegen;
     }
 
     public void setLifeRegen(float lifeRegen) {
         this.lifeRegen = lifeRegen;
     }
     public int getManaRegen() {
-        return manaRegen;
+        return this.manaRegen;
     }
     public void setManaRegen(int manaRegen) {
         this.manaRegen = manaRegen;
@@ -338,7 +395,7 @@ public class BattleActivity extends AppCompatActivity {
         this.enemyLife = enemyLife;
         updateEnemyHealthUI();
     }
-    public void setBlock(boolean block) {
+    public void setBlock(int block) {
         this.block = block;
     }
 }

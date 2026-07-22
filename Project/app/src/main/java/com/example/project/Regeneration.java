@@ -2,7 +2,7 @@ package com.example.project;
 
 public class Regeneration extends Item {
     public Regeneration() {
-        super("Improve your life regeneration!", "Increases life you regenerate each turn by 50%.", R.drawable.pink);
+        super("Improve your life regeneration!", "Increases life you regenerate after each victory by 50%.", R.drawable.pink);
     }
     @Override
     public void onPickUp(BattleActivity activity) {

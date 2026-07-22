@@ -11,7 +11,7 @@ public class Wand extends Item {
     @Override
     public boolean onActivate(BattleActivity activity) {
         if (activity.getMana() >= activity.getMaxMana()) {
-            activity.setEnemyLifeRegen(activity.getEnemyLifeRegen() - activity.getMagicDamage());
+            activity.setEnemyBurn(activity.getEnemyBurn() + activity.getMagicDamage());
             activity.setMana(0);
             return true;
         }

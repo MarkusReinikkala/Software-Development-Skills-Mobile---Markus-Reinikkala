@@ -21,8 +21,8 @@
 
     <com.example.project.RotatingImage
         android:id="@+id/enemy"
-        android:layout_width="220dp"
-        android:layout_height="220dp"
+        android:layout_width="256dp"
+        android:layout_height="256dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -32,7 +32,7 @@
         android:id="@+id/hitEffect"
         android:layout_width="220dp"
         android:layout_height="220dp"
-        android:visibility="gone"
+        android:visibility="invisible"
         app:layout_constraintBottom_toBottomOf="@id/enemy"
         app:layout_constraintEnd_toEndOf="@id/enemy"
         app:layout_constraintStart_toStartOf="@id/enemy"

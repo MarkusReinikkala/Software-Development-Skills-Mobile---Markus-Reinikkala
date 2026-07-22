@@ -14,6 +14,7 @@ public class Sword extends Item {
     @Override
     public boolean onActivate(BattleActivity activity) {
         activity.setEnemyLife(activity.getEnemyLife() - activity.getMeleeDamage());
+        activity.playHitEffect();
         return true;
     }
 }
