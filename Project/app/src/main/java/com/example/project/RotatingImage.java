@@ -22,6 +22,7 @@ public class RotatingImage extends AppCompatImageView {
         super(context, attrs);
     }
     public void start(ArrayList<Integer> images) {
+        stop();
         this.imageIds = images;
         updateRunnable = new Runnable() {
             @Override

@@ -14,15 +14,15 @@
         android:scaleType="centerCrop"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.0" />
 
     <com.example.project.RotatingImage
         android:id="@+id/enemy"
-        android:layout_width="256dp"
-        android:layout_height="256dp"
+        android:layout_width="220dp"
+        android:layout_height="220dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -30,8 +30,8 @@
 
     <com.example.project.RotatingImage
         android:id="@+id/hitEffect"
-        android:layout_width="256dp"
-        android:layout_height="256dp"
+        android:layout_width="220dp"
+        android:layout_height="220dp"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="@id/enemy"
         app:layout_constraintEnd_toEndOf="@id/enemy"
@@ -42,7 +42,6 @@
         android:id="@+id/enemyLifeLabel"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="0dp"
         android:text="ENEMY LIFE"
         android:textColor="#D1C7BD"
         android:textSize="12sp"
@@ -56,85 +55,68 @@
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="130dp"
         android:layout_height="14dp"
-        android:layout_marginBottom="16dp"
+        android:layout_marginBottom="8dp"
         android:max="100"
-        android:progress="100"
         android:progressTint="#5C2C1D"
         android:scaleY="2"
         app:layout_constraintBottom_toTopOf="@id/enemy"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <TextView
-        android:id="@+id/playerLifeLabel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="0dp"
-        android:text="Life"
-        android:textColor="#D1C7BD"
-        android:textSize="12sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@id/playerHealthBar"
-        app:layout_constraintEnd_toEndOf="@id/playerHealthBar"
-        app:layout_constraintStart_toStartOf="@id/playerHealthBar" />
-
     <ProgressBar
         android:id="@+id/playerHealthBar"
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="129dp"
         android:layout_height="11dp"
-        android:layout_marginBottom="24dp"
         android:max="100"
-        android:progress="100"
         android:progressTint="#5C2C1D"
         android:scaleY="2"
-        app:layout_constraintBottom_toTopOf="@id/playerInventoryList"
+        app:layout_constraintBottom_toTopOf="@id/chooseActionLabel"
         app:layout_constraintEnd_toStartOf="@id/playerManaBar"
         app:layout_constraintHorizontal_chainStyle="spread"
         app:layout_constraintStart_toStartOf="parent" />
-
-    <TextView
-        android:id="@+id/playerManaLabel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="0dp"
-        android:text="Mana"
-        android:textColor="#D1C7BD"
-        android:textSize="12sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@id/playerManaBar"
-        app:layout_constraintEnd_toEndOf="@id/playerManaBar"
-        app:layout_constraintStart_toStartOf="@id/playerManaBar" />
 
     <ProgressBar
         android:id="@+id/playerManaBar"
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="139dp"
         android:layout_height="12dp"
-        android:layout_marginBottom="24dp"
-        android:max="100"
-        android:progress="100"
+        android:max="4"
+        android:progress="4"
         android:progressTint="#5A6B74"
         android:scaleY="2"
-        app:layout_constraintBottom_toTopOf="@id/playerInventoryList"
+        app:layout_constraintBottom_toTopOf="@id/chooseActionLabel"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/playerHealthBar" />
 
-    <androidx.recyclerview.widget.RecyclerView
+    <TextView
+        android:id="@+id/chooseActionLabel"
+        android:layout_width="134dp"
+        android:layout_height="15dp"
+        android:text="Choose your action:"
+        android:textColor="#D1C7BD"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@id/playerInventoryList"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <GridLayout
         android:id="@+id/playerInventoryList"
-        android:layout_width="403dp"
-        android:layout_height="86dp"
-        android:layout_marginBottom="16dp"
+        android:layout_width="400dp"
+        android:layout_height="149dp"
+        android:alignmentMode="alignMargins"
+        android:columnCount="2"
         android:padding="8dp"
+        android:useDefaultMargins="true"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/victoryLootList"
+        android:id="@+id/lootList"
         android:layout_width="256dp"
         android:layout_height="150dp"
-        android:background="#B3231D1A"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
