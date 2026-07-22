@@ -25,6 +25,7 @@ import java.util.Random;
 public class BattleActivity extends AppCompatActivity {
     private RotatingImage enemyImage;
     private RotatingImage hitEffect;
+    private RotatingImage fire;
     private TextView enemyLifeLabel;
     private TextView chooseActionLabel;
     private final Random random = new Random();
@@ -101,6 +102,13 @@ public class BattleActivity extends AppCompatActivity {
         hitList.add(R.drawable.smack);
         hitEffect.start(hitList);
 
+
+        fire = findViewById(R.id.fire);
+        ArrayList<Integer> fireList = new ArrayList<>();
+        fireList.add(R.drawable.fire);
+        fireList.add(R.drawable.fire2);
+        fire.start(fireList);
+
         new Sword().onPickUp(this);
 
         generateEnemy();
@@ -109,6 +117,7 @@ public class BattleActivity extends AppCompatActivity {
     }
 
     void generateEnemy() {
+        fire.setVisibility(View.INVISIBLE);
         enemyBurn = 0F;
         float scale = (float) Math.pow(1.25F, level);
         enemyLife = (random.nextFloat() * 2F + 2F) * scale;
@@ -209,6 +218,11 @@ public class BattleActivity extends AppCompatActivity {
             enemyImage.startAnimation(shake);
             hitEffect.setVisibility(View.VISIBLE);
             hitEffect.startAnimation(shake);
+
+            if (enemyBurn > 0) {
+                fire.startAnimation(shake);
+            }
+
             hitEffect.animate().withEndAction(() -> hitEffect.setVisibility(View.INVISIBLE)).start();
         }, 256);
     }
@@ -219,6 +233,11 @@ public class BattleActivity extends AppCompatActivity {
         lunge.setRepeatMode(Animation.REVERSE);
         lunge.setRepeatCount(1);
         enemyImage.startAnimation(lunge);
+
+        if (enemyBurn > 0) {
+            fire.startAnimation(lunge);
+        }
+
 
         battleHandler.postDelayed(() -> {
             MediaPlayer mediaPlayer;
@@ -294,6 +313,7 @@ public class BattleActivity extends AppCompatActivity {
         playerManaBar.setVisibility(visibility);
         chooseActionLabel.setVisibility(visibility);
         itemsContainer.setVisibility(visibility);
+        fire.setVisibility(visibility);
     }
 
     public Item getRandomItem() {
@@ -373,6 +393,7 @@ public class BattleActivity extends AppCompatActivity {
 
     public void setEnemyBurn(float enemyBurn) {
         this.enemyBurn = enemyBurn;
+        fire.setVisibility(View.VISIBLE);
     }
 
     public float getLifeRegen() {

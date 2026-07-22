@@ -29,6 +29,16 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <com.example.project.RotatingImage
+        android:id="@+id/fire"
+        android:layout_width="220dp"
+        android:layout_height="220dp"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toBottomOf="@id/enemy"
+        app:layout_constraintEnd_toEndOf="@id/enemy"
+        app:layout_constraintStart_toStartOf="@id/enemy"
+        app:layout_constraintTop_toTopOf="@id/enemy" />
+
+    <com.example.project.RotatingImage
         android:id="@+id/hitEffect"
         android:layout_width="220dp"
         android:layout_height="220dp"
