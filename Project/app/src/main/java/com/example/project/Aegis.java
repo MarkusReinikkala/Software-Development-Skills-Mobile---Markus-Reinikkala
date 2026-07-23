@@ -2,7 +2,7 @@ package com.example.project;
 
 public class Aegis extends Item {
     public Aegis() {
-        super("Aegis", "Action: Spend full mana to block the next TWO attacks.", R.drawable.pink);
+        super("Aegis", "Action: Spend full mana to block the next TWO attacks.", R.drawable.ic_launcher_foreground);
     }
     @Override
     public void onPickUp(BattleActivity activity) {

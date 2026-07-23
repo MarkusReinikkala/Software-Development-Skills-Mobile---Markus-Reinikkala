@@ -3,7 +3,7 @@ package com.example.project;
 public class Armor extends Item {
 
     public Armor() {
-        super("Improve your armor!", "Increases your maximum life by 50%.", R.drawable.pink);
+        super("Improve your armor!", "Increases your maximum life by 50%.", R.drawable.ic_launcher_foreground);
     }
     @Override
     public void onPickUp(BattleActivity activity) {

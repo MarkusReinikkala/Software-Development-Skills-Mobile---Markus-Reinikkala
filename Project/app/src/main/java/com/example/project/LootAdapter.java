@@ -25,7 +25,6 @@ public class LootAdapter extends RecyclerView.Adapter<LootAdapter.LootViewHolder
         ));
         return new LootViewHolder(itemView);
     }
-
     @Override
     public void onBindViewHolder(@NonNull LootViewHolder holder, int position) {
         Item item = choices.get(position);

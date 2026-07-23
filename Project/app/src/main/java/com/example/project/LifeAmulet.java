@@ -2,7 +2,7 @@ package com.example.project;
 
 public class LifeAmulet extends Item {
     public LifeAmulet() {
-        super("Life Amulet", "Action: Spend full mana to restore 50% of life.", R.drawable.pink);
+        super("Life Amulet", "Action: Spend full mana to restore 100% of life.", R.drawable.ic_launcher_foreground);
     }
     @Override
     public void onPickUp(BattleActivity activity) {
@@ -13,7 +13,7 @@ public class LifeAmulet extends Item {
         if (activity.getMana() >= activity.getMaxMana()) {
             activity.setMana(0);
             float healAmount = activity.getMaxLife() * 0.5F;
-            activity.setLife(Math.min(activity.getMaxLife(), activity.getLife() + healAmount));
+            activity.setLife(activity.getMaxLife());
             return true;
         }
         return false;

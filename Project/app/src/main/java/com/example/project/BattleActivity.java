@@ -102,7 +102,6 @@ public class BattleActivity extends AppCompatActivity {
         hitList.add(R.drawable.smack);
         hitEffect.start(hitList);
 
-
         fire = findViewById(R.id.fire);
         ArrayList<Integer> fireList = new ArrayList<>();
         fireList.add(R.drawable.fire);
@@ -119,7 +118,7 @@ public class BattleActivity extends AppCompatActivity {
     void generateEnemy() {
         fire.setVisibility(View.INVISIBLE);
         enemyBurn = 0F;
-        float scale = (float) Math.pow(1.25F, level);
+        float scale = (float) Math.pow(1.2247F, level);
         enemyLife = (random.nextFloat() * 2F + 2F) * scale;
         maxEnemyLife = enemyLife;
         enemyDamage = (random.nextFloat() * 0.5F + 0.5F) * scale;
@@ -132,11 +131,9 @@ public class BattleActivity extends AppCompatActivity {
         enemyImage.start(list);
         updateEnemyHealthUI();
     }
-
     private void updatePlayerHealth() {
         playerHealthBar.setProgress(Math.round((Math.max(0, life) / maxLife) * 100));
     }
-
     private void updateEnemyHealthUI() {
         enemyHealthBar.setProgress(Math.round((Math.max(0, enemyLife) / maxEnemyLife) * 100));
     }
@@ -148,7 +145,6 @@ public class BattleActivity extends AppCompatActivity {
         inventory.add(item);
         updateInventory();
     }
-
     private void updateInventory() {
         itemsContainer.removeAllViews();
         for (Item item : inventory) {

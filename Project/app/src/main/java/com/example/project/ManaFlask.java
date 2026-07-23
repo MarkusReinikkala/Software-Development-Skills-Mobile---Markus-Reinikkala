@@ -2,7 +2,7 @@ package com.example.project;
 
 public class ManaFlask extends Item {
     public ManaFlask() {
-        super("Mana Flask", "Action: Restore 50% of mana.", R.drawable.pink);
+        super("Mana Flask", "Action: Restore 100% of mana.", R.drawable.ic_launcher_foreground);
     }
     @Override
     public void onPickUp(BattleActivity activity) {
@@ -10,7 +10,7 @@ public class ManaFlask extends Item {
     }
     @Override
     public boolean onActivate(BattleActivity activity) {
-        activity.setMana(Math.min(activity.getMaxMana(), activity.getMana() + 2));
+        activity.setMana(4);
         return true;
     }
 }
