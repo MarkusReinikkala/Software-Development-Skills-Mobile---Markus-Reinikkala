@@ -30,7 +30,7 @@ public class LootAdapter extends RecyclerView.Adapter<LootAdapter.LootViewHolder
         Item item = choices.get(position);
         ItemView itemView = (ItemView) holder.itemView;
         itemView.setItem(item);
-        itemView.setName(item);
+        itemView.addName(item);
 
         itemView.setOnClickListener(v -> activity.onLootSelected(item));
     }

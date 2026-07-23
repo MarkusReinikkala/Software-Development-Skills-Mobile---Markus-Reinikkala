@@ -39,7 +39,7 @@ public class ItemView extends LinearLayout {
         itemImage.start(imageList);
     }
 
-    public void setName(Item item) {
+    public void addName(Item item) {
         itemDescription.setText(item.getName() + "\n"+  itemDescription.getText());
         ArrayList<Integer> imageList = new ArrayList<>();
         imageList.add(item.getImageResId());

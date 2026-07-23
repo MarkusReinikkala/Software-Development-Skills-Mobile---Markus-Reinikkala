@@ -14,10 +14,8 @@
         android:scaleType="centerCrop"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.0" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <com.example.project.RotatingImage
         android:id="@+id/enemy"
@@ -78,6 +76,7 @@
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="129dp"
         android:layout_height="11dp"
+        android:layout_marginBottom="8dp"
         android:max="100"
         android:progressTint="#5C2C1D"
         android:scaleY="2"
@@ -91,6 +90,7 @@
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="139dp"
         android:layout_height="12dp"
+        android:layout_marginBottom="8dp"
         android:max="4"
         android:progress="4"
         android:progressTint="#5A6B74"
@@ -101,8 +101,9 @@
 
     <TextView
         android:id="@+id/chooseActionLabel"
-        android:layout_width="134dp"
-        android:layout_height="15dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp"
         android:text="Choose your action:"
         android:textColor="#D1C7BD"
         android:textSize="12sp"
@@ -113,8 +114,8 @@
 
     <GridLayout
         android:id="@+id/playerInventoryList"
-        android:layout_width="400dp"
-        android:layout_height="149dp"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
         android:alignmentMode="alignMargins"
         android:columnCount="2"
         android:padding="8dp"
@@ -126,7 +127,7 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/lootList"
         android:layout_width="256dp"
-        android:layout_height="150dp"
+        android:layout_height="512dp"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
